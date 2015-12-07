@@ -7,13 +7,13 @@ To watch the video associated with this blog go [here](http://www.youtube.com).
 The Windows 10 Universal API does not have the .NET ODBC Driver. To solve this, we use a NodeJS server to act as an intermediary ODBC client. We then pass the results via HTTP to our Windows 10 App as an Array of JSON Objects.
 
 I am using ES6 Javascript standards. To enable this in legacy NodeJS we need to make an index.js file like this to execute our main app.js file. This is our index.js
-```
+```javascript
 require('babel/register');
 require('./app.js');
 ```
 
 Please note that you may need different versions of the following packages depending on which version of node you intend to use. This is our package.json file:
-```
+```json
 {
   "name": "gateway",
   "version": "0.0.1",
@@ -34,7 +34,7 @@ Please note that you may need different versions of the following packages depen
 ```
 
  First we need to import the IBMDB package in node as well as our other packages. 
-```
+```javascript
 import { Router } from 'express';
 import express from 'express';
 import http from "http";
@@ -42,7 +42,7 @@ import ibmdb from "ibm_db";
 import bodyParser from "body-parser";
 ```
 I have written the following connection and query functions to abstract the query process. They take callbacks in the normal format `cb(err, data)` and handle errors for the connection itself.
-```
+```javascript
 function openConn(cb){
   ibmdb.open("_________<Your_ODBC_Connection_String>__________", (err, conn)=> {
     if(err)
@@ -73,7 +73,7 @@ Code
 On request we make a query to the database like this and take the resulting array of rows and map it onto our container object.
 Code
 Our container object is defined like so.
-```
+```javascript
 class Question{
   constructor(category, question, options, answers, explainations){
     this.category      = category;
@@ -105,7 +105,7 @@ For the rest of this blog I am going to show you what I have done making the qui
 
 ## HTTP Connection Code and JSON
 We will use a HTTP Wrapper class to abstract HTTP Get like this:
-```
+```c#
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -147,7 +147,7 @@ namespace App.Classes
 I can then process the result with the Windows.Data.Json library. I have split this up by making two container classes, Test which stores the list of Questions and some state information and Question which stores a Question, its Options and Answers as well as more state information. Each question was a row in a Table from our database. I setup each classes constructor to take JsonValue objects and unwrap them. Each view gets a reference to a Test or Question to render its content. 
 
 First we make the Get call:
-```
+```c#
 try
 {
     json = await Http.Get("url_to_server_get");
@@ -158,13 +158,13 @@ try
 ```
 
 Next I decode the string into a JsonValue and convert it into a JsonObject like this:
-```
+```c#
 JsonValue value = JsonValue.Parse(json);
 JsonObject jObj = value.GetObject();
 ```
 
 Then A sample constructor from our Test class:
-```
+```c#
 /// <summary>
 /// Json Constructor
 /// </summary>
