@@ -202,10 +202,10 @@ Now let’s run the App. I can launch the App on my local machine which is the d
 
 ### Local Machine
 First the Local Machine. This will install the app with a temporary developer certificate on your computer. You will need to enable developer mode in Windows 10 by going to `Start -> Settings -> Updates and Security -> Developer Options` and turning on Developer mode. Now you can run your self-signed apps.
-![DeveloperMode](https://raw.githubusercontent.com/IBM-DTeam/DB2Windows10UWP/master/screencaps/developer_mode.png)
+[![DeveloperMode](https://raw.githubusercontent.com/IBM-DTeam/DB2Windows10UWP/master/screencaps/developer_mode.png)](https://raw.githubusercontent.com/IBM-DTeam/DB2Windows10UWP/master/screencaps/developer_mode.png)
 
 This is what our App looks like on Desktop.
-![Desktop](https://raw.githubusercontent.com/IBM-DTeam/DB2Windows10UWP/master/screencaps/desktop.png)
+[![Desktop](https://raw.githubusercontent.com/IBM-DTeam/DB2Windows10UWP/master/screencaps/desktop.png)](https://raw.githubusercontent.com/IBM-DTeam/DB2Windows10UWP/master/screencaps/desktop.png)
 
 
 ### Windows 10 Mobile Emulator
@@ -213,7 +213,7 @@ Now let’s run the mobile emulator. You will need to have your computer setup t
 ![HyperV](https://raw.githubusercontent.com/IBM-DTeam/DB2Windows10UWP/master/screencaps/hyperv.png)
 
 This is what the App looks like on Windows Mobile:
-![Mobile](https://raw.githubusercontent.com/IBM-DTeam/DB2Windows10UWP/master/screencaps/mobile.png)
+[![Mobile](https://raw.githubusercontent.com/IBM-DTeam/DB2Windows10UWP/master/screencaps/mobile.png)](https://raw.githubusercontent.com/IBM-DTeam/DB2Windows10UWP/master/screencaps/mobile.png)
 
 The app is running with the exact same code on Windows Phone and can access the same database through the NodeJS Server.
 
