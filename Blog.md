@@ -1,7 +1,7 @@
 # Easily Use DB2 to Drive a Windows 10 Universal App
 I am going to be showing you how to connect a Windows 10 Universal App through a NodeJS server to a DB2 database. Below you will find a step by step guide, with code examples, to help you connect a DB2 Database to a Windows 10 Universal App (UWP App).
 
-To watch the video associated with this blog go [here](http://www.youtube.com).
+To watch the video associated with this blog [watch here](https://www.youtube.com/watch?v=an7SiJJ2VRo).
 
 ## NodeJS ODBC Gateway Server
 The Windows 10 Universal API does not have the .NET ODBC Driver. To solve this, we use a NodeJS server to act as an intermediary ODBC client. We then pass the results via HTTP to our Windows 10 App as an Array of JSON Objects.
@@ -246,4 +246,4 @@ This is what the App looks like on Windows Mobile:
 The app is running with the exact same code on Windows Phone and can access the same database through the NodeJS Server.
 
 ## Comments
-Windows 10 Universal Apps have a large potential since they can run on both Desktop and Mobile with the exact same code. Pairing this with the Power of DB2 allows for a rich and powerful experience. As you have just seen, it is very easy to use your current DB2 Database or a new one to drive a Windows 10 App. Thanks for reading my blog. If you have not seen my video version of this blog you can check it out [here](http://www.youtube.com)
+Windows 10 Universal Apps have a large potential since they can run on both Desktop and Mobile with the exact same code. Pairing this with the Power of DB2 allows for a rich and powerful experience. As you have just seen, it is very easy to use your current DB2 Database or a new one to drive a Windows 10 App. Thanks for reading my blog. If you have not seen my video version of this blog you can check it out [here](https://www.youtube.com/watch?v=an7SiJJ2VRo)
