@@ -95,10 +95,103 @@ We then serialize and return the resulting array of objects in the get function 
 Now let’s open up Visual Studio 2015 Community Edition. I am using a C# Windows 10 App project. You can create an empty Windows 10 Universal project by going to `File -> New -> Project` and from the templates Select `Visual C# -> Windows -> Universal`. Select Blank App and give it a name and select where to save it.
 ![New Project](https://raw.githubusercontent.com/IBM-DTeam/DB2Windows10UWP/master/screencaps/new_project.png)
 
-<Setup a project>
+## Setting up your Visual Studio Project
+When you create a new Universal App you will have a blank XAML view and corresponding C# files. I am not going to go into detail about how to make a Universal App. For more information on Universal Apps please visit Microsoft's Universal App Dev site [here](https://msdn.microsoft.com/library/windows/apps/dn894631.aspx). For API references go [here](https://dev.windows.com/en-us/develop).
 
-<HTTP Connection Code and JSON>
-When the app starts it goes to this Test Selection page. I use this HTTP Wrapper Class to make an HTTP Get call. Then I process the result with the Windows.Data.Json library. I have made two classes, Test which stores the list of Questions and some state information and Question which stores a Question, its Options and Answers as well as more state information. Each question was a row in a Table from our database. I setup each classes constructor to take the JsonValue objects and unwrap them. Each view gets a reference to a Test or Question to render its content.
+For the rest of this blog I am going to show you what I have done making the quiz app. I will cover all the important parts pertaining to the HTTP connection to our NodeJS ODBC Gateway and decoding our data etc. 
+
+## HTTP Connection Code and JSON
+We will use a HTTP Wrapper class to abstract HTTP Get like this:
+```
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Net;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace App.Classes
+{
+    /// <summary>
+    /// HTTP Wrapper Class
+    /// </summary>
+    class Http
+    {
+        /// <summary>
+        /// Async HTTP Get Function
+        /// </summary>
+        /// <param name="target">The Target Address</param>
+        /// <returns>The Response</returns>
+        async public static Task<String> Get(String target)
+        {
+            // Request GET
+            WebRequest request = WebRequest.Create(target);
+            request.Credentials = CredentialCache.DefaultCredentials;
+            WebResponse response = await request.GetResponseAsync();
+            
+            // Handle the Stream
+            Stream dataStream = response.GetResponseStream();
+            StreamReader reader = new StreamReader(dataStream);
+
+            // Return
+            return reader.ReadToEnd();
+        }
+    }
+}
+```
+
+I can then process the result with the Windows.Data.Json library. I have split this up by making two container classes, Test which stores the list of Questions and some state information and Question which stores a Question, its Options and Answers as well as more state information. Each question was a row in a Table from our database. I setup each classes constructor to take JsonValue objects and unwrap them. Each view gets a reference to a Test or Question to render its content. 
+
+First we make the Get call:
+```
+try
+{
+    json = await Http.Get("url_to_server_get");
+} catch
+{
+    //Handle HTTP Error here
+} 
+```
+
+Next I decode the string into a JsonValue and convert it into a JsonObject like this:
+```
+JsonValue value = JsonValue.Parse(json);
+JsonObject jObj = value.GetObject();
+```
+
+Then A sample constructor from our Test class:
+```
+/// <summary>
+/// Json Constructor
+/// </summary>
+/// <param name="json">JsonValue to Construct this Object with</param>
+public Test(JsonObject json)
+    {
+        Questions = new List<Question>();
+        Categories = new List<String>();
+
+        ICollection<String> keys = json.Keys;
+
+        String[] keysArray = keys.ToArray<String>();
+
+        IEnumerator<String> keyEnum = keys.GetEnumerator();
+
+        for(int i=0; i<keysArray.Length; i++)
+        {
+            JsonArray category = json.GetNamedArray(keysArray[i]);
+            Categories.Add(keysArray[i]);
+
+        for(int j=0; j<category.Count; j++)
+        {
+            Questions.Add(new Question(category[j].GetObject()));
+        }
+    }
+
+    setDefaultInitial();
+}
+```
+As you can see I pass the JsonObject directly into the constructor and it decodes the expected objects. I would recommend more error handling in a production app.
 
 <Running the App>
 Now let’s run the App. I can launch the App on my local machine which is the default or I can use the mobile emulator for Windows 10.
