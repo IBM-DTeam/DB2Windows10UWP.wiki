@@ -2,26 +2,96 @@
 
 Hello, my name is James and I am going to be showing you how to connect a Windows 10 Universal App through a NodeJS server to a DB2 database. Below you will find a step by step guide, with code examples, to help you connect a DB2 Database to a Windows 10 Universal App (UWP App).
 
-## NodeJS
-I am using ES6 Javascript standards. To enable this in legacy NodeJS we need to make an index.js file like this to execute our main app.js file.
+## NodeJS ODBC Gateway Server
+The Windows 10 Universal API does not have the .NET ODBC Driver. To solve this, we use a NodeJS server to act as an intermediary ODBC client. We then pass the results via HTTP to our Windows 10 App as an Array of JSON Objects.
+
+I am using ES6 Javascript standards. To enable this in legacy NodeJS we need to make an index.js file like this to execute our main app.js file. This is our index.js
 ```
 require('babel/register');
 require('./app.js');
 ```
-The Windows 10 Universal API does not have the .NET ODBC Driver. To solve this, we use a NodeJS server to act as an intermediary ODBC client. We then pass the results via HTTP to our Windows 10 App as an Array of JSON Objects. First we need to import the IBMDB package in node. 
-<code>
-I have written the following connection and query functions to abstract the query process. 
-<code>
+
+Please note that you may need different versions of the following packages depending on which version of node you intend to use. This is our package.json file:
+```
+{
+  "name": "gateway",
+  "version": "0.0.1",
+  "description": "An gateway ODBC Server",
+  "scripts": {
+    "start": "node .",
+    "mac-fix": "echo \"export DYLD_LIBRARY_PATH=$(pwd)/node_modules/ibm_db/installer/clidriver/lib:$(pwd)/node_modules/ibm_db/installer/clidriver/lib/icc\""
+  },
+  "dependencies": {
+    "babel": "^5.8.3",
+    "babel-core": "^5.8.3",
+    "express": "4.12.x",
+    "ibm_db": "0.0.15",
+    "body-parser": "^1.14.1",
+  },
+  "repository": {}
+}
+```
+
+ First we need to import the IBMDB package in node as well as our other packages. 
+```
+import { Router } from 'express';
+import express from 'express';
+import http from "http";
+import ibmdb from "ibm_db";
+import bodyParser from "body-parser";
+```
+I have written the following connection and query functions to abstract the query process. They take callbacks in the normal format `cb(err, data)` and handle errors for the connection itself.
+```
+function openConn(cb){
+  ibmdb.open("_________ODBC_Connection_String__________", (err, conn)=> {
+    if(err)
+      log.error("Failed to Establish Database Connection: " + err);
+    else{
+      cb(err, conn);
+      if(conn)
+        conn.close();
+    }
+  });
+}
+
+function query(query, cb){
+   openConn((err, conn) => {
+       if(err)
+         console.log("Error Making Query: " + err)
+       else{
+         if(cb)
+           conn.query(query, cb);
+         else
+           conn.query(query, (err) => {if(err) console.log("Query Error: " + err);});
+       }
+   });
+}
+```
 I use Express for HTTP. Here is the HTTP Get function. 
 <code>
 On request we make a query to the database like this and take the resulting array of rows and map it onto our container object.
 <code>
 Our container object is defined like so.
-<code>
-We then serialize and return the resulting array of objects like this. <start the server up>
-<code>
+```
+class Question{
+  constructor(category, question, options, answers, explainations){
+    this.category      = category;
+    this.question      = question;
+    this.options       = options;
+    this.answers       = answers;
+    this.explain       = explainations
+  }
+  getDBAnswer(idx){
+    if(this.answers[idx] == true)
+      return "1";
+    else
+      return "0";
+  }
+}
+```
+We then serialize and return the resulting array of objects in the get function shown above.
  
-<Visual Studio Project>
+## Visual Studio Project
 Now let’s open up Visual Studio 2015 Community Edition. I am using a C# Windows 10 App project. You can create an empty Windows 10 Universal project by going to File -> New -> Project
 <screencap>
 and from the templates Select Visual C# -> Windows -> Universal. Select Blank App and give it a name and select where to save it.
