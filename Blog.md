@@ -68,8 +68,19 @@ function query(query, cb){
    });
 }
 ```
-I use Express for HTTP. Here is the HTTP Get function. 
-Code
+I use Express for HTTP. Here is the HTTP Get function with a query inside it. 
+```javascript
+router.get('/getQuestionBank610', async (req, res) =>{
+    query("select * from test610", (err, rows)=>{
+    if(err)
+      log.error(err);
+    else
+      var questionBank = {};
+      questionBank['test610'] = questionMap(rows);
+      res.end(JSON.stringify(questionBank));
+  });
+});
+```
 On request we make a query to the database like this and take the resulting array of rows and map it onto our container object.
 Code
 Our container object is defined like so.
