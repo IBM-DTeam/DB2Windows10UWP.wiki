@@ -68,7 +68,8 @@ function query(query, cb){
    });
 }
 ```
-I use Express for HTTP. Here is the HTTP Get function with a query inside it and the Express Setup: 
+I use Express for HTTP. Here is the HTTP Get function with a query inside it and the Express Setup. On request we make a query to the database like this and take the resulting array of rows and map it onto our container object.
+Below is an example Express server with a Get function calling the database:
 ```javascript
 //Express Server
 const app = express();
@@ -98,8 +99,7 @@ server.listen(3000, "0.0.0.0", () => {
 });
 
 ```
-On request we make a query to the database like this and take the resulting array of rows and map it onto our container object.
-Code
+
 Our container object is defined like so.
 ```javascript
 class Question{
