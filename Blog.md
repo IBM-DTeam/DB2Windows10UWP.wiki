@@ -68,8 +68,20 @@ function query(query, cb){
    });
 }
 ```
-I use Express for HTTP. Here is the HTTP Get function with a query inside it. 
+I use Express for HTTP. Here is the HTTP Get function with a query inside it and the Express Setup: 
 ```javascript
+//Express Server
+const app = express();
+const server = http.Server(app);
+
+//Express Routes
+const router = new Router();
+router.use(bodyParser.json());
+router.use(bodyParser.urlencoded({
+  extended: true
+}));
+
+//Get Function
 router.get('/getQuestionBank610', async (req, res) =>{
     query("select * from test610", (err, rows)=>{
     if(err)
@@ -80,6 +92,11 @@ router.get('/getQuestionBank610', async (req, res) =>{
       res.end(JSON.stringify(questionBank));
   });
 });
+
+server.listen(3000, "0.0.0.0", () => {
+  console.log(`ODBC Gateway http server starting on http:\/\/0.0.0.0:3000`);
+});
+
 ```
 On request we make a query to the database like this and take the resulting array of rows and map it onto our container object.
 Code
