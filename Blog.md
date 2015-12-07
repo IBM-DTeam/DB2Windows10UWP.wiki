@@ -44,7 +44,7 @@ import bodyParser from "body-parser";
 I have written the following connection and query functions to abstract the query process. They take callbacks in the normal format `cb(err, data)` and handle errors for the connection itself.
 ```
 function openConn(cb){
-  ibmdb.open("_________ODBC_Connection_String__________", (err, conn)=> {
+  ibmdb.open("_________<Your_ODBC_Connection_String>__________", (err, conn)=> {
     if(err)
       log.error("Failed to Establish Database Connection: " + err);
     else{
