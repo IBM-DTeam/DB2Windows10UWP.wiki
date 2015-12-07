@@ -210,7 +210,7 @@ This is what our App looks like on Desktop.
 
 ### Windows 10 Mobile Emulator
 Now let’s run the mobile emulator. You will need to have your computer setup to use Hyper-V which should have been configured by Visual Studio and is part of Windows. If it was not configured, you can enable it by right clicking start, opening the control panel and going to `Programs and Features -> Turn Windows` Features On or Off and Turning it on. Some older computers cannot use HyperV due to hardware limitations.
-![HyperV}(https://raw.githubusercontent.com/IBM-DTeam/DB2Windows10UWP/master/screencaps/hyperv.png)
+![HyperV](https://raw.githubusercontent.com/IBM-DTeam/DB2Windows10UWP/master/screencaps/hyperv.png)
 
 This is what the App looks like on Windows Mobile:
 ![Mobile](https://raw.githubusercontent.com/IBM-DTeam/DB2Windows10UWP/master/screencaps/mobile.png)
