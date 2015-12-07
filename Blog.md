@@ -94,7 +94,7 @@ We then serialize and return the resulting array of objects in the get function 
  
 ## Visual Studio Project
 Now let’s open up Visual Studio 2015 Community Edition. I am using a C# Windows 10 App project. You can create an empty Windows 10 Universal project by going to `File -> New -> Project` and from the templates Select `Visual C# -> Windows -> Universal`. Select Blank App and give it a name and select where to save it.
-![New Project](https://raw.githubusercontent.com/IBM-DTeam/DB2Windows10UWP/master/screencaps/new_project.png)
+[![New Project](https://raw.githubusercontent.com/IBM-DTeam/DB2Windows10UWP/master/screencaps/new_project.png)](https://raw.githubusercontent.com/IBM-DTeam/DB2Windows10UWP/master/screencaps/new_project.png)
 
 
 ## Setting up your Visual Studio Project
