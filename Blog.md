@@ -1,5 +1,5 @@
 # Easily Use DB2 to Drive a Windows 10 Universal App
-Hello, my name is James and I am going to be showing you how to connect a Windows 10 Universal App through a NodeJS server to a DB2 database. Below you will find a step by step guide, with code examples, to help you connect a DB2 Database to a Windows 10 Universal App (UWP App).
+I am going to be showing you how to connect a Windows 10 Universal App through a NodeJS server to a DB2 database. Below you will find a step by step guide, with code examples, to help you connect a DB2 Database to a Windows 10 Universal App (UWP App).
 
 To watch the video associated with this blog go [here](http://www.youtube.com).
 
