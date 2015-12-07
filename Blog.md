@@ -68,9 +68,9 @@ function query(query, cb){
 }
 ```
 I use Express for HTTP. Here is the HTTP Get function. 
-<code>
+Code
 On request we make a query to the database like this and take the resulting array of rows and map it onto our container object.
-<code>
+Code
 Our container object is defined like so.
 ```
 class Question{
@@ -93,9 +93,10 @@ We then serialize and return the resulting array of objects in the get function 
  
 ## Visual Studio Project
 Now let’s open up Visual Studio 2015 Community Edition. I am using a C# Windows 10 App project. You can create an empty Windows 10 Universal project by going to File -> New -> Project
-<screencap>
+screencap
 and from the templates Select Visual C# -> Windows -> Universal. Select Blank App and give it a name and select where to save it.
-<screencap>
+screencap
+
 <Setup a project>
 
 <HTTP Connection Code and JSON>
